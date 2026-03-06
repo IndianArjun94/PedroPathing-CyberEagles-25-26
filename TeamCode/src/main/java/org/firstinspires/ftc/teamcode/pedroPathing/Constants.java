@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
+import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
@@ -25,7 +26,15 @@ public class Constants {
             .useSecondaryDrivePIDF(true)
 
             .translationalPIDFCoefficients(new PIDFCoefficients(0.1, 0, 0.01, 0.15))
-            .secondaryTranslationalPIDFCoefficients(new PIDFCoefficients(0.3, 0, 0.02, 0.015));
+            .secondaryTranslationalPIDFCoefficients(new PIDFCoefficients(0.3, 0, 0.02, 0.015))
+
+            .headingPIDFCoefficients(new PIDFCoefficients(1, 0, 0, 0.01))
+            .secondaryHeadingPIDFCoefficients(new PIDFCoefficients(3.2, 0, 0.08, 0.01))
+
+            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025, 0, 0.00001, 0.6, 0.01))
+            .secondaryDrivePIDFCoefficients(new FilteredPIDFCoefficients(0.05, 0, 0.000005, 0.6, 0.01))
+
+            .centripetalScaling(0.0005);
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
             .forwardPodY(3.25)
