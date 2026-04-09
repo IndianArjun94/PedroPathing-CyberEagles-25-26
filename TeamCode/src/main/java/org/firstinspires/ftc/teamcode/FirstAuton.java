@@ -21,24 +21,23 @@ public class FirstAuton extends OpMode {
     private Follower follower;
     private Timer pathTimer, actionTimer, opmodeTimer;
     private int pathState = 0; // no path is loaded
-
-    private Pose startPose = new Pose(0, 0, deg(90)); // pos0
-    private Pose pos1 = new Pose(10, 10, deg(180));
-    private Pose pos2 = new Pose(20, -20, deg(1));
-    private PathChain path1;
+    private Path path1;
     private Path path2;
 
     public void buildPaths() {
-        path1 = follower.pathBuilder()
-                .addPath(new BezierCurve(startPose, pos1))
-                .build();
-
-        path2 = new Path(
+        path1 = new Path(
                 new BezierCurve(
-                        pos1,
-                        pos2
-                )
-        );
+                        new Pose(0, 0, deg(90)),
+                        new Pose(3, 7, deg(45)),
+                        new Pose(10, 10, deg(0))));
+
+        path1.setTimeoutConstraint(3000);
+//        path2 = new Path(
+//                new BezierCurve(
+//                        pos1,
+//                        pos2
+//                )
+//        );
     }
 
     public void autonPathUpdate() {
@@ -47,11 +46,11 @@ public class FirstAuton extends OpMode {
                 follower.followPath(path1);
                 setPathState(1);
                 break;
-            case 1:
-                if (!follower.isBusy()) {
-                    follower.followPath(path2);
-                    setPathState(-1); // use 2 if we had a third path
-                }
+//            case 1:
+//                if (!follower.isBusy()) {
+//                    follower.followPath(path2);
+//                    setPathState(-1); // use 2 if we had a third path
+//                }
         }
     }
 
@@ -68,7 +67,7 @@ public class FirstAuton extends OpMode {
 
         follower = Constants.createFollower(hardwareMap);
         buildPaths();
-        follower.setStartingPose(startPose);
+        follower.setStartingPose(new Pose(0, 0, deg(90)));
 
     }
 
